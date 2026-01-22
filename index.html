@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>E-sheba</title>
+</head>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.logo h2 {
+    margin-top:0;
+    font-weight: bold;
+    font-size: 32px;
+    font-family:sans-serif;
+    color: blue;   /* rest of the word */
+}
+
+.prefix {
+    color: black;  /* E- */
+}
+
+header{
+    display: flex;
+    justify-content: space-around;
+    background-color: #E1EEFF;
+}
+
+.logo, nav, .auth-buttons{
+    padding-top: 20px;
+    display: inline-block;
+    vertical-align: top;
+}
+
+nav{
+    display: flex;
+    gap: 25px;
+}
+
+header nav a{
+    padding-top: 6px;
+    color:#0D2B46;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+}
+
+header nav a:hover {
+    color: #0056ff;         
+    border-radius: 5px;      
+    transform: scale(1.1);   
+}
+
+.auth-buttons{
+    display: flex;
+    width: 200px;
+    justify-content: center;
+    gap:15px;
+}
+
+header button{
+    border-radius: 15px;
+    font-weight: bold;
+    border: 1px solid blue;
+    height: 35px;
+    width:70px
+}
+
+#login{
+    background-color: transparent;
+    color: blue;
+}
+#signup{
+    background-color: #0360D9;
+    color: white;
+}
+
+.hero .container1{
+    display: flex;
+    background-color: #E1EEFF;
+    padding-top: 100px;
+}
+
+.hero-left{
+    margin-left: 30px;
+    width: 55%;
+    background-color: #E1EEFF;
+}
+
+.hero-right{
+    flex: 1;
+    background-color: #E1EEFF;
+}
+.hero-right img{
+    width: 350px;
+    height: 300px;
+}
+
+.hero-left .texts h1{
+    font-size: 64px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+}
+
+.hero-left .texts h1 #favword{
+    color: #0360D9;
+}
+
+.hero-left .texts p{
+    margin-top: 10px;
+    color: #163048;
+    font-size: 16px;
+    font-weight: 400;
+    font-family: Arial, Helvetica, sans-serif;
+    
+}
+
+.search-form{
+    display: flex;
+    justify-content: space-around;
+    width: 70%;
+    margin-top: 20px;
+    margin-bottom: 60px;
+    background-color: white;
+    border-radius: 15px;
+    height: 45px;
+}
+
+
+.search-icon{
+    height: 30px;
+    width: 30px;
+    margin-right: 10px;
+    margin-top: 7px;
+}
+
+.dl-data {
+    margin-left: auto;
+    display: flex;
+    gap: 30px;
+    width: 100%;       
+    padding: 10px;     
+    box-sizing: border-box;
+}
+
+
+select {
+    border: none;        
+    outline: none;       
+    background-color: transparent; 
+    border-radius: 5px;  
+    pointer-events: none;
+}
+
+
+.stats{
+    display: flex;
+    justify-content: flex-start;
+    gap:50px;
+    padding: 20px;
+    background-color: #0056ff;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    
+}
+
+.doctor{
+    position: absolute;
+    top:237px;
+    right: 70px;
+    z-index: 1;
+}
+
+.doctorbg{
+    position: absolute;
+    top: 157px;
+    width:300px;
+    right:20px;
+    z-index: 0;
+}
+
+.container-consultaning{
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.card-consulting{
+    width: 285px;
+    height: 285px;
+    border-radius: 15px;
+    border: 1px solid black;
+    background-color: white;
+
+    transition: 0.3s; 
+}
+
+.card-consulting:hover {
+    background-color: #0360D9;  
+    transform: scale(1.05);     
+}
+
+.section2-heading{
+    margin-left: 149px;
+    margin-top: 75px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+}
+
+.card-consulting img{
+    margin-top: 25px;
+    margin-left: 15px;
+}
+
+
+.card-consulting h3{
+    margin-top: 5px;
+    margin-left: 10px;
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+
+}
+
+.card-consulting p{
+    color: #163048;
+    margin-top: 5px;
+    margin-left: 10px;
+    font-size: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 400;
+}
+
+.container-below-consulting{
+    display: flex;
+    justify-content: center;
+    padding-top: 30px;
+    gap:30px;
+}
+
+.container-below-consulting img{
+    width: 530;
+    height: 306px;
+    border-radius: 20px;
+    border: 2px solid #0360D9;
+}
+
+.tick-item{
+    position: relative;
+    padding-left: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+
+.tick-item::before{
+    content:"✓";
+    position: absolute;
+    left: 0;
+    color:#0360D9;
+    font-weight: bold;
+}
+
+.container-below-consulting h1{
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+}
+
+.container-below-consulting a{
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    color: #0056ff;
+}
+
+.container-below-consulting a::after{
+    content: "➜";
+    color:#0360D9;
+    font-weight: bold;
+    padding-left: 2px;
+}
+
+.container-reviews{
+    padding-left: 50px;
+    padding-top:75px;
+    padding-bottom: 115px;
+    margin-top: 100px;
+    display: flex;
+    justify-content: space-around;
+    background-color: #E1EEFF;
+}
+
+.container-reviews .review-card{
+    font-family: Arial, Helvetica, sans-serif;
+    width: 550px;
+    border: 1px solid blue;
+    border-radius: 15px;
+    background-color: white;
+}
+
+.container-reviews h2{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.container-reviews h2 span{
+    color: blue;
+}
+
+.container-reviews p{
+    padding-top: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.avatar-container{
+    padding-top: 10px;
+    display: flex;
+    gap: 15px;
+}
+
+.avatar-container .imges-container{
+    display: flex;
+    padding-left: 100px;
+    width: 150px;
+}
+
+.avatar-container img{
+    border: 2px solid white; 
+    border-radius: 50%;
+    width: 35px;
+    margin-left: -10px;
+}
+
+
+.avatar-container .img1{
+    left:135px;
+    position: absolute;
+    z-index: 0;
+}
+
+.avatar-container .img2{
+    left:155px;
+    position: absolute;
+    z-index: 1;
+}
+
+.avatar-container .img3{
+    left:175px;
+    position: absolute;
+    z-index: 2;
+}
+
+.avatar-container .img4{
+    left:195px;
+    position: absolute;
+    z-index: 3;
+}
+
+.avatar-container .img5{
+    left:215px;
+    position: absolute;
+    z-index: 4;
+}
+
+.avatar-container .img6{
+    left: 235px;
+    position: absolute;
+    z-index: 5;
+}
+
+.avatar-container p{
+    padding-bottom: 15px;
+    position: relative;
+    top: -10px;
+}
+
+.nest-container{
+    display: flex;
+    justify-content: left;
+    gap: 30px;
+    padding-left: 10px;
+    padding-top: 15px;
+}
+
+.nest-container img{
+    border: 2px solid white; 
+    border-radius: 50%;
+    width: 35px;
+}
+
+.rate-star{
+    margin-left: auto;
+    padding-right: 80px;
+    color: gold;
+    font-size: 30px;
+}
+
+.review-card p{
+    font-size: 16px;
+    padding: 10px;
+    font-weight: 400;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container-future{
+    padding: 100px;
+    justify-content: space-around;
+    display: flex;
+    gap: 30px;
+}
+
+.container-future .right-side{
+}
+
+.container-future .right-side h2{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.container-future .right-side h2 span{
+    color: blue;
+}
+
+.container-future .right-side a{
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    color: #0056ff;
+}
+
+.container-future .right-side a::after{
+    content: "➜";
+    color:#0360D9;
+    font-weight: bold;
+    padding-left: 2px;
+}
+
+.right-side p{
+    font-size: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 400;
+}
+.container-future img{
+    border-radius: 15px;
+    width: 666px;
+    height: 460px;
+    
+}
+
+.subscription {
+    border-radius: 20px;
+    background-color: #0360D9;
+    padding: 4rem;
+    color: #ffffff;
+    font-size: 1.2rem;
+
+    width: 1200px;
+    margin: 50px auto;
+
+    display: flex;             
+    flex-direction: column;     
+    align-items: center;        
+}
+
+
+.subscription h1{
+    text-align: center;
+    font-size: 40px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    color: white;
+}
+
+.subscript h1{
+    background-color: white;
+    border-radius: 150px;
+    height: 70px;
+    width: 80%;
+}
+.btn-wrapper {
+    margin-top: 10px;
+    background-color: white;
+    height: 50px;
+    width: 700px;
+    border-radius: 40px;
+
+    display: flex;             
+    justify-content: flex-end; 
+    align-items: center;       
+    padding-right: 10px;       
+}
+
+.arrow-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background-color: #0056ff;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.footer-container{
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    background-color: #0360D9;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 40px 0px;
+}
+
+.footer-container .block{
+    flex: 1;
+    max-width: 300px;
+}
+
+.footer-container #block1 p{
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.footer-container #block2 a{
+    font-weight: 500;
+    text-decoration:  none;
+    color: white;
+}
+
+#block3 img{
+    margin-top: 30px;
+    width: 366px;
+    height: 160px;
+    border-radius: 10px;
+}
+
+.footer-line {
+    width: 80%;            
+    margin: 40px auto 20px;  
+    border: none;
+    border-top: 1px solid #ccc;
+}
+
+.copyright {
+    text-align: center;
+    padding-bottom: 20px;
+    font-size: 14px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+
+</style>
+<body>
+
+    <!-- ===== Header / Navbar ===== -->
+    <header>
+        <div class="logo">
+            <h2><span class="prefix">E-</span>sheba</h2>
+        </div>
+        
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Application</a>
+            <a href="#">History</a>
+        </nav>
+
+        <div class="auth-buttons">
+            <button id = "login">Log in</button>
+            <button id = "signup">Sign up</button>
+        </div>
+    </header>
+
+    <!-- ===== Hero Section ===== -->
+    <section class="hero">
+
+        <div class = "container1">
+            <div class="hero-left">
+                <div class = "texts">
+                    <h1>
+                        Find & Search Your <br>
+                        <span id = "favword">Favourite</span> <span> Doctor</span>
+                    </h1>
+        
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                        Sem velit viverra amet faucibus.
+                    </p>
+        
+                    <!-- Search Bar -->
+                    <form class="search-form">
+
+                        <div class = "dl-data">
+                            <select name="doctor_name" id="">
+                                <option value="">Doctor's Name</option>
+                              </select>
+                              <select name="location" id="">
+                                <option value="">location</option>
+                            </select>
+                        </div>
+                        <img class = "search-icon" src="assets/search_icon.png" alt="search icon" />
+                    </form>
+                </div>
+            </div>
+    
+            <div class="hero-right">
+                <img src="assets/doctor.png" alt="Doctor Image" class="doctor">
+                <img src="assets/vector_bkgd.png" alt="Doctor BKGD" class="doctorbg">
+            </div>
+        
+        </div>
+        
+
+        <div class="stats">
+            <div class="stat">
+                <h3>24/7</h3>
+                <p>Online Support</p>
+            </div>
+    
+            <div class="stat">
+                <h3>100+</h3>
+                <p>Doctors</p>
+            </div>
+    
+            <div class="stat">
+                <h3>1M+</h3>
+                <p>Active Users</p>
+            </div>
+        </div>
+
+    </section>
+
+   <section>
+        <h2 class = "section2-heading">Our Consulting Specialists</h2>
+        <div class = "container-consultaning">
+            <div class = "card-consulting" id = "card1">
+                <img src="assets/covid.png" alt = "covid icon">
+                <h3>Covid-19 Test</h3>
+                <p>Lorem ipsum dolor sit amet, 
+                    consectetur adipiscing elit. Sem 
+                    velit viverra amet faucibus.
+                </p>
+            </div>
+
+            <div class = "card-consulting" id = "card2">
+                <img src="assets/lungs.png" alt = "lungs icon">
+                <h3>Heart Lungs</h3>
+                <p>Lorem ipsum dolor sit amet, 
+                   consectetur adipiscing elit. Sem 
+                   velit viverra amet faucibus.
+                </p>
+            </div>
+
+            <div class = "card-consulting" id = "card3">
+                <img src="assets/suppliment.png" alt = "suppliment icon">
+                <h3>Suppliment</h3>
+                <p>Lorem ipsum dolor sit amet, 
+                 consectetur adipiscing elit. Sem 
+                 velit viverra amet faucibus.</p>
+            </div>
+
+            <div class = "card-consulting" id = "card4">
+                <img src="assets/mental.png" alt = "Mental icon">
+                <h3>Mental Health</h3>
+                <p>Lorem ipsum dolor sit amet, 
+                   consectetur adipiscing elit. Sem 
+                   velit viverra amet faucibus.
+                </p>
+            </div>
+        </div>
+
+        <div class = "container-below-consulting">
+            <img src = "assets/dr2.jpg">
+        
+
+            <div>
+                <h1>Why You Choose Us?</h1><br><br>
+                <p class = "tick-item">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><br>
+                <p class = "tick-item">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><br>
+                <p class = "tick-item">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><br>
+                <p class = "tick-item">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><br>
+                <p class = "tick-item">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><br><br>
+
+                <a href="">Learn More</a>
+            </div>
+        </div>
+   </section>
+
+   <section>
+        <div class = "container-reviews">
+            <div class = "members">
+                <h2>What <span>Our Member's</span> <br>
+                    Saying About Us</h2>
+
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+                    Sem velit viverra amet faucibus.</p>
+
+                <div class = "avatar-container">
+                    <div class = "imges-container">
+                        <img src = "assets/img1.png" class = "img1">
+                        <img src = "assets/img2.png" class = "img2">
+                        <img src = "assets/img3.png" class = "img3">
+                        <img src = "assets/img4.png" class = "img4">
+                        <img src = "assets/img5.png" class = "img5">
+                        <img src = "assets/img6.png" class = "img6">
+                    </div>
+                   
+                    <p>100+ Reviews</p>
+                </div>
+
+            </div>
+
+            <div class = "review-card ">
+                <div class = "nest-container">
+                    <img src="assets/img4.png">
+                    <div class = "posting-info">
+                        <h3>Jane Cooper</h3>
+                        <p>12/4/27</p>
+                    </div>
+                    <div class="rate-star">
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="star">★</span> <!-- empty star -->
+                    </div>
+                </div>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sem velit
+                   viverra amet faucibus. Lorem ipsum dolor sit amet, consectetur 
+                   adipiscing elit. Sem velit viverra amet faucibus. Lorem ipsum dolor 
+                   sit amet, consectetur adipiscing elit. Sem velit viverra amet faucibus.</p>
+            </div>
+        </div>
+   </section>   
+
+   <section>
+        <div class = "container-future">
+            <div class = "right-side">
+                <h2>The Future of <span>Quality Health</span> <br>
+                    Saying About Us</h2>
+                <p><br>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nec risus 
+                    feugiat lectus risus sed ullamcorper. Auctor semper fermentum 
+                    volutpat integer vel. In rhoncus elementum nunc, malesuada mi 
+                    sed. Nibh est sit lobortis id semper.
+                </p><br>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nec risus 
+                    feugiat lectus risus sed ullamcorper. Auctor semper fermentum 
+                    volutpat integer vel. In rhoncus elementum nunc, malesuada mi 
+                    sed. Nibh est sit lobortis id semper.
+                </p><br>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nec risus 
+                    feugiat lectus risus sed ullamcorper. sed. Nibh est sit lobortis id 
+                    semper.
+                </p><br>
+                <a href="">Learn More</a>
+            </div>
+            <img src="assets/twodr.jpg">
+        </div>
+   </section>
+
+   <section>
+        <div class = "subscription">
+            <h1>Subscribe To Our Newsletter</h1>
+            <div class = "btn-wrapper"> 
+                <button class="arrow-btn">
+                    <span class="circle">→</span>
+                </button>
+            </div>
+        </div>
+        
+   </section>
+
+   <section style="background-color: #0360D9;">
+        <div class = "footer-container">
+            <div class = "block" id = "block1">
+                <h1>E-sheba</h1><br>
+                <p>Lorem ipsum dolor sit amet, consectetur 
+                   adipiscing elit. Nec risus feugiat lectus risus sed 
+                   ullamcorper. Auctor semper fermentum
+                </p><br>
+
+                <p>volutpat integer vel. In rhoncus elementum nunc, 
+                   malesuada mi sed. Nibh est sit lobortis id semper.
+                </p><br>
+
+                <span><img></span>
+                <span><img></span>
+                <span><img></span>
+            </div>
+
+            <div class = "block" id = "block2">
+                <h1>Usful Links</h1><br>
+                <a href="">About Us</a><br><br>
+                <a href="">Privacy Policy</a><br><br>
+                <a href="">Our Mission</a><br><br>
+                <a href="">Our Team</a>
+            </div>
+
+            <div class = "block" id = "block3">
+                <h>Address</h>
+                <img src="assets/map.png">
+            </div>
+
+        </div>
+
+        <hr class="footer-line">
+        <div class="copyright">
+            &copy; 2026 E-sheba. All rights reserved.
+        </div>
+   </section>
+</body>
+</html>
